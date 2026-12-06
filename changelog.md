@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.0](https://github.com/pina-rs/amm/releases/tag/v0.3.0) (2026-12-06)
+
+Grouped release for `amm`.
+
+### Breaking changes
+
+#### Require Pina 0.26 in the CPI and client crates
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #45](https://github.com/pina-rs/amm/pull/45)
+
+amm 0.2.2 moved the published `pina_amm_cpi` and `pina_amm_client` crates onto Pina 0.26, and the workspace pins `pina` to `=0.26.0`. The `pina_amm_cpi` instruction builders take `pina` account views in their public signatures, so a caller still on Pina 0.25 resolves two incompatible `pina` versions and fails to compile. That is a breaking change, released as a breaking version from here on. The on-chain instruction and account layouts are unchanged, and `pina_amm_client` exposes no Pina types in its public API.
+
 ## [0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)
 
 Grouped release for `amm`.
