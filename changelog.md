@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)
+
+Grouped release for `amm`.
+
+### Features
+
+- **Update Pina to 0.26.0.** Track the Pina 0.26.0 release so the program, CPI crate, clients, CLI and Surfpool tests build against the current framework. Pina 0.26 moves the runtime to Pinocchio 0.12 and `solana-address` 2.9.1, defaults `pina_test` clients to Transaction v1, and switches the entrypoint macros to the SIMD-0449 trailing account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0. No instruction, account, or builder signature changed; the regenerated TypeScript pod codec module adds bounded-bytes helpers, which monochange classifies as a minor API addition. The deployed binary shrinks from 85,552 to 75,312 bytes (-11.97%, measured by the CI benchmark against the previous main) and every measured instruction uses fewer compute units.
+  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #43](https://github.com/pina-rs/amm/pull/43)
+
 ## [0.2.1](https://github.com/pina-rs/amm/releases/tag/v0.2.1) (2026-11-27)
 
 Grouped release for `amm`.
