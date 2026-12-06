@@ -7,7 +7,11 @@ in
     actionlint
     cargo-deny
     curl
-    custom.agave
+    # Pina 0.26 builds through `cargo-build-sbf` 4.4 or newer. The
+    # `custom.agave` default at this nixpkgs revision is the 4.5 release
+    # candidate, whose package ships no `cargo-build-sbf`, so pin the 4.4 line
+    # that still provides the driver.
+    custom.agave-4_4
     custom.monochange
     custom.pina
     dart

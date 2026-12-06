@@ -4,8 +4,8 @@
 
 ```toml
 [dependencies]
-pina = { version = "0.23", default-features = false, features = ["derive"] }
-pina_amm_cpi = "0.1"
+pina = { version = "0.26", default-features = false, features = ["derive"] }
+pina_amm_cpi = "0.3"
 ```
 
 The crate itself needs no `pina` features. The examples below sign with seeds from a `#[pda]` type, which needs `derive`.

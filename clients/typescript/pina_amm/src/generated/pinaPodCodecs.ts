@@ -11,6 +11,7 @@ import {
 	type Encoder,
 	type FixedSizeDecoder,
 	type FixedSizeEncoder,
+	type ReadonlyUint8Array,
 	addDecoderSizePrefix,
 	createDecoder,
 	fixDecoderSize,
@@ -87,6 +88,36 @@ export function getPinaPodBoundedCountDecoder<TDecoded extends Integer>(
 		if (BigInt(value) > BigInt(capacity)) {
 			throw new RangeError(
 				`PinaPod collection count ${value} exceeds its capacity ${capacity}`,
+			);
+		}
+		return value;
+	});
+}
+
+/** Enforces a byte vector's capacity before its encoder runs. */
+export function getPinaPodBoundedBytesEncoder(
+	encoder: Encoder<ReadonlyUint8Array>,
+	capacity: number,
+): Encoder<ReadonlyUint8Array> {
+	return transformEncoder(encoder, (value) => {
+		if (value.length > capacity) {
+			throw new RangeError(
+				`PinaPod bytes value has ${value.length} bytes but its capacity is ${capacity}`,
+			);
+		}
+		return value;
+	});
+}
+
+/** Defensively rechecks a decoded byte vector's capacity. */
+export function getPinaPodBoundedBytesDecoder(
+	decoder: Decoder<ReadonlyUint8Array>,
+	capacity: number,
+): Decoder<ReadonlyUint8Array> {
+	return transformDecoder(decoder, (value) => {
+		if (value.length > capacity) {
+			throw new RangeError(
+				`PinaPod bytes value has ${value.length} bytes but its capacity is ${capacity}`,
 			);
 		}
 		return value;
