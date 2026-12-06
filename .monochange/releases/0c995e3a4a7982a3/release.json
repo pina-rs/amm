@@ -1,0 +1,398 @@
+{
+	"schema_version": "0.11",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-06T00:59:15Z",
+	"command": "release",
+	"version": "0.2.2",
+	"versions": {
+		"amm": "0.2.2"
+	},
+	"release_targets": [
+		{
+			"id": "amm",
+			"kind": "group",
+			"version": "0.2.2",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.2.2",
+			"rendered_title": "v0.2.2 (2026-12-06)",
+			"rendered_changelog_title": "[0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)",
+			"members": [
+				"pina_amm_program",
+				"pina_amm_cpi",
+				"pina_amm_client",
+				"pina_amm_cli",
+				"pina_amm_client_typescript",
+				"pina_amm_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/amm",
+		"pina_amm",
+		"pina_amm_cli",
+		"pina_amm_client",
+		"pina_amm_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_amm/Cargo.toml",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_amm/Cargo.toml",
+		"clients/typescript/pina_amm/package.json",
+		"crates/pina_amm_cli/Cargo.toml",
+		"programs/pina_amm/Cargo.toml",
+		"release-notes/v0.2.2.md"
+	],
+	"package_publications": [
+		{
+			"package": "pina_amm_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.2.2",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.2.2",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.2.2",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.2.2",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.2.2",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md",
+		"release-notes/v0.2.2.md"
+	],
+	"deleted_changesets": [
+		".changeset/pina-0.26.0-user.md",
+		".changeset/pina-0.26.0.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/pina-0.26.0-user.md",
+			"summary": "Lower compute after the Pina 0.26 upgrade",
+			"details": "##### User impact\n\nEvery AMM instruction now costs less compute, so swaps, deposits, withdrawals, and pool creation use slightly fewer compute units, and the deployed program is 11.97% smaller. Account layouts, instruction formats, and client APIs are unchanged, so existing integrations keep working without code changes.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"short_sha": "5e685a2",
+						"url": "https://github.com/pina-rs/amm/commit/5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"authored_at": "2026-12-06T00:55:44Z",
+						"committed_at": "2026-12-06T00:55:44Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#43",
+						"title": "chore(deps): update pina to 0.26.0",
+						"url": "https://github.com/pina-rs/amm/pull/43",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"short_sha": "5e685a2",
+						"url": "https://github.com/pina-rs/amm/commit/5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"authored_at": "2026-12-06T00:55:44Z",
+						"committed_at": "2026-12-06T00:55:44Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#43",
+						"title": "chore(deps): update pina to 0.26.0",
+						"url": "https://github.com/pina-rs/amm/pull/43",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.26.0.md",
+			"summary": "Update Pina to 0.26.0",
+			"details": "Track the Pina 0.26.0 release so the program, CPI crate, clients, CLI and Surfpool tests build against the current framework. Pina 0.26 moves the runtime to Pinocchio 0.12 and `solana-address` 2.9.1, defaults `pina_test` clients to Transaction v1, and switches the entrypoint macros to the SIMD-0449 trailing account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0. No instruction, account, or builder signature changed; the regenerated TypeScript pod codec module adds bounded-bytes helpers, which monochange classifies as a minor API addition. The deployed binary shrinks from 85,552 to 75,312 bytes (-11.97%, measured by the CI benchmark against the previous main) and every measured instruction uses fewer compute units.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "minor",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "minor"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"short_sha": "5e685a2",
+						"url": "https://github.com/pina-rs/amm/commit/5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"authored_at": "2026-12-06T00:55:44Z",
+						"committed_at": "2026-12-06T00:55:44Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#43",
+						"title": "chore(deps): update pina to 0.26.0",
+						"url": "https://github.com/pina-rs/amm/pull/43",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"short_sha": "5e685a2",
+						"url": "https://github.com/pina-rs/amm/commit/5e685a2c82c4d4d3bb4a5af9e1f07140e4acabee",
+						"authored_at": "2026-12-06T00:55:44Z",
+						"committed_at": "2026-12-06T00:55:44Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#43",
+						"title": "chore(deps): update pina to 0.26.0",
+						"url": "https://github.com/pina-rs/amm/pull/43",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "Features",
+						"collapsed": false,
+						"entries": [
+							"- **Update Pina to 0.26.0.** Track the Pina 0.26.0 release so the program, CPI crate, clients, CLI and Surfpool tests build against the current framework. Pina 0.26 moves the runtime to Pinocchio 0.12 and `solana-address` 2.9.1, defaults `pina_test` clients to Transaction v1, and switches the entrypoint macros to the SIMD-0449 trailing account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0. No instruction, account, or builder signature changed; the regenerated TypeScript pod codec module adds bounded-bytes helpers, which monochange classifies as a minor API addition. The deployed binary shrinks from 85,552 to 75,312 bytes (-11.97%, measured by the CI benchmark against the previous main) and every measured instruction uses fewer compute units.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #43](https://github.com/pina-rs/amm/pull/43)"
+						]
+					}
+				]
+			},
+			"rendered": "## [0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)\n\nGrouped release for `amm`.\n\n### Features\n\n- **Update Pina to 0.26.0.** Track the Pina 0.26.0 release so the program, CPI crate, clients, CLI and Surfpool tests build against the current framework. Pina 0.26 moves the runtime to Pinocchio 0.12 and `solana-address` 2.9.1, defaults `pina_test` clients to Transaction v1, and switches the entrypoint macros to the SIMD-0449 trailing account-pointer table, so the Surfpool harness now enables that feature and uses `surfpool-sdk` 1.9.0. No instruction, account, or builder signature changed; the regenerated TypeScript pod codec module adds bounded-bytes helpers, which monochange classifies as a minor API addition. The deployed binary shrinks from 85,552 to 75,312 bytes (-11.97%, measured by the CI benchmark against the previous main) and every measured instruction uses fewer compute units.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #43](https://github.com/pina-rs/amm/pull/43)"
+		},
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "user",
+			"stream": "user",
+			"path": "release-notes/v0.2.2.md",
+			"format": "monochange",
+			"notes": {
+				"title": "[0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "What's new",
+						"collapsed": false,
+						"entries": [
+							"#### Lower compute after the Pina 0.26 upgrade\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #43](https://github.com/pina-rs/amm/pull/43)\n\n##### User impact\n\nEvery AMM instruction now costs less compute, so swaps, deposits, withdrawals, and pool creation use slightly fewer compute units, and the deployed program is 11.97% smaller. Account layouts, instruction formats, and client APIs are unchanged, so existing integrations keep working without code changes."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.2.2](https://github.com/pina-rs/amm/releases/tag/v0.2.2) (2026-12-06)\n\nGrouped release for `amm`.\n\n### What's new\n\n#### Lower compute after the Pina 0.26 upgrade\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #43](https://github.com/pina-rs/amm/pull/43)\n\n##### User impact\n\nEvery AMM instruction now costs less compute, so swaps, deposits, withdrawals, and pool creation use slightly fewer compute units, and the deployed program is 11.97% smaller. Account layouts, instruction formats, and client APIs are unchanged, so existing integrations keep working without code changes."
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "amm",
+		"host": null
+	}
+}
