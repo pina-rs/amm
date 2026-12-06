@@ -4,7 +4,7 @@
 
 ```toml
 [dependencies]
-pina = { version = "0.23", default-features = false, features = ["derive"] }
+pina = { version = "0.26", default-features = false, features = ["derive"] }
 pina_amm_cpi = "0.1"
 ```
 

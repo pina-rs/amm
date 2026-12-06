@@ -49,6 +49,9 @@ pub const CLOCK_SYSVAR: Pubkey =
 /// The upgradeable BPF loader.
 pub const UPGRADEABLE_LOADER: Pubkey =
 	Pubkey::from_str_const("BPFLoaderUpgradeab1e11111111111111111111111");
+/// SIMD-0449 trailing account-pointer table, which Pina 0.26 entrypoints read.
+pub const SIMD_0449_FEATURE: Pubkey =
+	Pubkey::from_str_const("ptr9umikaeAS7ZBBp2fsfRhie16F1V2jCKA2y6gXNAK");
 
 /// A Token-2022 extension a test mint is created with.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -120,6 +123,7 @@ impl Harness {
 		let surfnet = Surfnet::builder()
 			.offline(true)
 			.slot_time_ms(400)
+			.enable_feature(SIMD_0449_FEATURE)
 			.airdrop_sol(1_000_000_000_000)
 			.start()
 			.await
