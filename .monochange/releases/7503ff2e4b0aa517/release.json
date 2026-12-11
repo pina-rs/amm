@@ -1,0 +1,266 @@
+{
+	"schema_version": "0.12",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-11T12:05:39Z",
+	"command": "release",
+	"version": "0.3.1",
+	"versions": {
+		"amm": "0.3.1"
+	},
+	"release_targets": [
+		{
+			"id": "amm",
+			"kind": "group",
+			"version": "0.3.1",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.3.1",
+			"rendered_title": "v0.3.1 (2026-12-11)",
+			"rendered_changelog_title": "[0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)",
+			"members": [
+				"pina_amm_program",
+				"pina_amm_cpi",
+				"pina_amm_client",
+				"pina_amm_cli",
+				"pina_amm_client_typescript",
+				"pina_amm_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/amm",
+		"pina_amm",
+		"pina_amm_cli",
+		"pina_amm_client",
+		"pina_amm_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_amm/Cargo.toml",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_amm/Cargo.toml",
+		"clients/typescript/pina_amm/package.json",
+		"crates/pina_amm_cli/Cargo.toml",
+		"programs/pina_amm/Cargo.toml"
+	],
+	"package_publications": [
+		{
+			"package": "pina_amm_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.1",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.1",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.3.1",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.3.1",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.3.1",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md"
+	],
+	"deleted_changesets": [
+		".changeset/dart-solana-kit-0.11.3.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/dart-solana-kit-0.11.3.md",
+			"summary": "Refresh the Dart client lockfile to Solana Kit 0.11.3",
+			"details": "Update the repository's Dart lockfile to the published Solana Kit 0.11.3 and pin codama-renderers-dart 0.5.8 for client generation. The published dependency range still allows 0.10.0, and regenerating every client produced no code changes.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "patch",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "patch"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5530ef6ac3d9a9f5372859c7f4c4bb35f4c4189c",
+						"short_sha": "5530ef6",
+						"url": "https://github.com/pina-rs/amm/commit/5530ef6ac3d9a9f5372859c7f4c4bb35f4c4189c",
+						"authored_at": "2026-12-11T12:02:25Z",
+						"committed_at": "2026-12-11T12:02:25Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#47",
+						"title": "chore(deps): pin merged nixpkgs tools and Solana Kit 0.11.3",
+						"url": "https://github.com/pina-rs/amm/pull/47",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "5530ef6ac3d9a9f5372859c7f4c4bb35f4c4189c",
+						"short_sha": "5530ef6",
+						"url": "https://github.com/pina-rs/amm/commit/5530ef6ac3d9a9f5372859c7f4c4bb35f4c4189c",
+						"authored_at": "2026-12-11T12:02:25Z",
+						"committed_at": "2026-12-11T12:02:25Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#47",
+						"title": "chore(deps): pin merged nixpkgs tools and Solana Kit 0.11.3",
+						"url": "https://github.com/pina-rs/amm/pull/47",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "Fixes",
+						"collapsed": false,
+						"entries": [
+							"- **Refresh the Dart client lockfile to Solana Kit 0.11.3.** Update the repository's Dart lockfile to the published Solana Kit 0.11.3 and pin codama-renderers-dart 0.5.8 for client generation. The published dependency range still allows 0.10.0, and regenerating every client produced no code changes.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #47](https://github.com/pina-rs/amm/pull/47)"
+						]
+					}
+				]
+			},
+			"rendered": "## [0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)\n\nGrouped release for `amm`.\n\n### Fixes\n\n- **Refresh the Dart client lockfile to Solana Kit 0.11.3.** Update the repository's Dart lockfile to the published Solana Kit 0.11.3 and pin codama-renderers-dart 0.5.8 for client generation. The published dependency range still allows 0.10.0, and regenerating every client produced no code changes.\n  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #47](https://github.com/pina-rs/amm/pull/47)"
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "amm",
+		"host": null
+	}
+}

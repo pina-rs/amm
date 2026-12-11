@@ -5,6 +5,15 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)
+
+Grouped release for `amm`.
+
+### Fixes
+
+- **Refresh the Dart client lockfile to Solana Kit 0.11.3.** Update the repository's Dart lockfile to the published Solana Kit 0.11.3 and pin codama-renderers-dart 0.5.8 for client generation. The published dependency range still allows 0.10.0, and regenerating every client produced no code changes.
+  _Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #47](https://github.com/pina-rs/amm/pull/47)
+
 ## [0.3.0](https://github.com/pina-rs/amm/releases/tag/v0.3.0) (2026-12-06)
 
 Grouped release for `amm`.
