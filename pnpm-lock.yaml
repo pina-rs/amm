@@ -26,8 +26,8 @@ importers:
         specifier: 1.11.0
         version: 1.11.0
       codama-renderers-dart:
-        specifier: 0.5.6
-        version: 0.5.6
+        specifier: 0.5.8
+        version: 0.5.8
       tsx:
         specifier: ^4.20.0
         version: 4.23.15
@@ -2145,8 +2145,8 @@ packages:
     resolution: {integrity: sha512-eYm0QWBtUrBWZWG0d386OGAw16Z995PiOVo2B7bjWSbHedGl5e0ZWaq65kOGgUSNesEIDkB9ISbTg/JK9dhCZA==}
     engines: {node: '>=6'}
 
-  codama-renderers-dart@0.5.6:
-    resolution: {integrity: sha512-KRdJHzA8FtW3fRaJu/5RE4Wq+d83+4TNhUbINS9JgqYO3U9C57KROknjrRb228w+ePALpnezJ2c1agD3KLLtVQ==}
+  codama-renderers-dart@0.5.8:
+    resolution: {integrity: sha512-GwwTvnSqAtshfoYKOIc52SmF4STGqIsVHjc4GC78imtIa++LkK4QY52ZLCqo1um3DoJU+6VNt9AdgrykxYQbBQ==}
     engines: {node: '>=18'}
 
   codama@1.11.0:
@@ -5482,7 +5482,7 @@ snapshots:
 
   clsx@2.1.1: {}
 
-  codama-renderers-dart@0.5.6:
+  codama-renderers-dart@0.5.8:
     dependencies:
       '@codama/errors': 1.11.0
       '@codama/nodes': 1.11.0
