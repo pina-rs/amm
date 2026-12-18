@@ -1,0 +1,398 @@
+{
+	"schema_version": "0.12",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-18T06:10:08Z",
+	"command": "release",
+	"version": "0.4.0",
+	"versions": {
+		"amm": "0.4.0"
+	},
+	"release_targets": [
+		{
+			"id": "amm",
+			"kind": "group",
+			"version": "0.4.0",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.4.0",
+			"rendered_title": "v0.4.0 (2026-12-18)",
+			"rendered_changelog_title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)",
+			"members": [
+				"pina_amm_program",
+				"pina_amm_cpi",
+				"pina_amm_client",
+				"pina_amm_cli",
+				"pina_amm_client_typescript",
+				"pina_amm_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/amm",
+		"pina_amm",
+		"pina_amm_cli",
+		"pina_amm_client",
+		"pina_amm_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_amm/Cargo.toml",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_amm/Cargo.toml",
+		"clients/typescript/pina_amm/package.json",
+		"crates/pina_amm_cli/Cargo.toml",
+		"programs/pina_amm/Cargo.toml",
+		"release-notes/v0.4.0.md"
+	],
+	"package_publications": [
+		{
+			"package": "pina_amm_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md",
+		"release-notes/v0.4.0.md"
+	],
+	"deleted_changesets": [
+		".changeset/pina-0.26.1-user.md",
+		".changeset/pina-0.26.1.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/pina-0.26.1-user.md",
+			"summary": "Update Rust pins and TypeScript imports",
+			"details": "##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.26.1.md",
+			"summary": "Update Pina to 0.26.1 and remove unused TypeScript codecs",
+			"details": "Pin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "major",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "breaking"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "Breaking changes",
+						"collapsed": false,
+						"entries": [
+							"#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\nPin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)\n\nGrouped release for `amm`.\n\n### Breaking changes\n\n#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\nPin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged."
+		},
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "user",
+			"stream": "user",
+			"path": "release-notes/v0.4.0.md",
+			"format": "monochange",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "What's new",
+						"collapsed": false,
+						"entries": [
+							"#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\n##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)\n\nGrouped release for `amm`.\n\n### What's new\n\n#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\n##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged."
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "amm",
+		"host": null
+	}
+}
