@@ -5,6 +5,20 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-18)
+
+Grouped release for `amm`.
+
+### Breaking changes
+
+#### Update Pina to 0.26.1 and remove unused TypeScript codecs
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)
+
+Pin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.
+
+The generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.
+
 ## [0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)
 
 Grouped release for `amm`.
