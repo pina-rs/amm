@@ -4801,9 +4801,9 @@ checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
 
 [[package]]
 name = "pina"
-version = "0.26.0"
+version = "0.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "770277305992507ff63ab80037f9ae786f03e65ed6238e33912de480e05104da"
+checksum = "f16e32d1087879a250c7a69264da974db49a920967f55283d0f7a18222d36a87"
 dependencies = [
  "pinapod",
  "pinocchio",
@@ -4844,9 +4844,9 @@ dependencies = [
 
 [[package]]
 name = "pina_test"
-version = "0.26.0"
+version = "0.26.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1a025c0fb0cd6b3cde0223fbb3fa4b90ee90fad28663bfca48797b811350c450"
+checksum = "b4aae97de01b8494b0b6f7e22abce1a2cbfe7f09e37e7a9c003e0fe42e71a9b1"
 dependencies = [
  "base64 0.23.1",
  "serde_json",
