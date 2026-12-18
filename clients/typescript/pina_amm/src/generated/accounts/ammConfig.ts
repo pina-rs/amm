@@ -145,7 +145,8 @@ export async function fetchAllMaybeAmmConfig(
   config?: FetchAccountsConfig,
 ): Promise<MaybeAccount<AmmConfig>[]> {
   const maybeAccounts = await fetchEncodedAccounts(rpc, addresses, config);
-  return maybeAccounts.map((maybeAccount) => decodeAmmConfig(maybeAccount));
+  const decoder = getAmmConfigDecoder();
+	return maybeAccounts.map((maybeAccount) => decodeAccount(maybeAccount, decoder));
 }
 
 export async function fetchAmmConfigFromSeeds(
