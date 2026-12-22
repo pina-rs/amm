@@ -2,10 +2,15 @@
 
 `no_std` CPI client for calling the [Pina AMM](https://github.com/pina-rs/amm) from another Solana program built with [Pina](https://github.com/pina-rs/pina). Generated from the program's IDL.
 
+This version of the client uses Pina 0.27.0 and is planned for release as `pina_amm_cpi` 0.4.0. Until that is published, clone this repository next to your program's directory and depend on the local path:
+
 ```toml
 [dependencies]
-pina_amm_cpi = "0.1"
+pina = { version = "=0.27.0", default-features = false, features = ["derive"] }
+pina_amm_cpi = { path = "../amm/clients/cpi/pina_amm" }
 ```
+
+The `derive` feature is for the `#[pda]` seeds type that signs the call below.
 
 ```rust
 use pina_amm_cpi::{ProgramAccount, SwapExactIn, SwapExactInIx};

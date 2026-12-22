@@ -45,7 +45,7 @@ pub struct Pool {
 }
 
 /// Account discriminator declared by the program's IDL.
-pub const POOL_DISCRIMINATOR: [u8; 2] = [2, 1];
+pub const POOL_DISCRIMINATOR: [u8; 2] = [2, 0];
 
 impl Pool {
 	/// Encoded size of this account's data.

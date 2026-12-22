@@ -13,7 +13,7 @@ const reasons = [
 	},
 	{
 		title: "Small and fast",
-		body: "A swap costs about 4,700 compute units including both token transfers, and the whole program is about 81 KB.",
+		body: "A swap costs about 4,900 compute units including both token transfers, and the whole program is about 67 KB.",
 		href: "/docs/performance/",
 	},
 	{
@@ -29,8 +29,8 @@ const reasons = [
 ] as const;
 
 const figures = [
-	{ value: "4,700", unit: "CU", label: "per swap, both transfers included" },
-	{ value: "81", unit: "KB", label: "deployed program" },
+	{ value: "4,900", unit: "CU", label: "per swap, both transfers included" },
+	{ value: "67", unit: "KB", label: "deployed program" },
 	{ value: "11", unit: "", label: "instructions with fixed account lists" },
 	{ value: "0", unit: "", label: "admin paths to a pool's funds" },
 ] as const;
@@ -156,7 +156,7 @@ const guides = [
 				<a class="status-pill" href="/docs/security/"><span aria-hidden="true"></span>Pre-release · not yet deployed or audited</a>
 				<h1 class="hero__title">Swap on terms that <em>never move</em>.</h1>
 				<p class="hero__lede">
-					Pina AMM is a permissionless constant-product market maker for Solana. A pool locks its fee rates when it is created, with no pause switch and no admin path to its funds, and a swap costs about 4,700 compute units.
+					Pina AMM is a permissionless constant-product market maker for Solana. A pool locks its fee rates when it is created, with no pause switch and no admin path to its funds, and a swap costs about 4,900 compute units.
 				</p>
 				<div class="hero__actions">
 					<a class="button button--primary" href="/docs/">Read the docs</a>

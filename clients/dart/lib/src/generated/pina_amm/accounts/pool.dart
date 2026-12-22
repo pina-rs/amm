@@ -37,7 +37,7 @@ class Pool {
     required this.reserve0Last,
     required this.reserve1Last,
   }) : discriminator = 2,
-       migrationVersion = 1;
+       migrationVersion = 0;
 
   final int discriminator;
   final int migrationVersion;
@@ -159,7 +159,7 @@ Encoder<Pool> getPoolEncoder() {
     structEncoder,
     (Pool value) => <String, Object?>{
       'discriminator': 2,
-      'migrationVersion': 1,
+      'migrationVersion': 0,
       'ammConfig': value.ammConfig,
       'creator': value.creator,
       'mint0': value.mint0,
@@ -225,11 +225,11 @@ Decoder<Pool> getPoolDecoder() {
   (Pool, int) readTopLevel(Uint8List bytes, int offset) {
     getConstantDecoder(getU8Encoder().encode(2)).read(bytes, offset + 0);
     final (storedMigrationVersion, _) = getU8Decoder().read(bytes, offset + 1);
-    if (storedMigrationVersion != 1) {
+    if (storedMigrationVersion != 0) {
       throw StateError(
-        storedMigrationVersion < 1
-            ? 'migration version mismatch: expected 1, received $storedMigrationVersion (the data predates this client; migrate it by sending a transaction to the program, or decode it with a client generated from an older IDL)'
-            : 'migration version mismatch: expected 1, received $storedMigrationVersion (the data was written by a newer program; upgrade this client)',
+        storedMigrationVersion < 0
+            ? 'migration version mismatch: expected 0, received $storedMigrationVersion (the data predates this client; migrate it by sending a transaction to the program, or decode it with a client generated from an older IDL)'
+            : 'migration version mismatch: expected 0, received $storedMigrationVersion (the data was written by a newer program; upgrade this client)',
       );
     }
     final (map, newOffset) = structDecoder.read(bytes, offset);
@@ -290,7 +290,7 @@ Account<Pool> decodePool(EncodedAccount encodedAccount) {
 }
 
 /// The account schema version this client was generated from.
-const int poolMigrationVersion = 1;
+const int poolMigrationVersion = 0;
 
 /// Cheap envelope check for fetched `Pool` bytes: returns true only when
 /// the bytes carry this account's discriminator and a migration version older
@@ -303,5 +303,5 @@ bool poolNeedsMigration(List<int> data) {
   if (data[0] != 2) {
     return false;
   }
-  return data[1] < 1;
+  return data[1] < 0;
 }
