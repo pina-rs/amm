@@ -1,0 +1,612 @@
+{
+	"schema_version": "0.12",
+	"kind": "monochange.releaseRecord",
+	"created_at": "2026-12-22T14:57:25Z",
+	"command": "release",
+	"version": "0.4.0",
+	"versions": {
+		"amm": "0.4.0"
+	},
+	"release_targets": [
+		{
+			"id": "amm",
+			"kind": "group",
+			"version": "0.4.0",
+			"version_format": "primary",
+			"tag": true,
+			"release": true,
+			"tag_name": "v0.4.0",
+			"rendered_title": "v0.4.0 (2026-12-22)",
+			"rendered_changelog_title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)",
+			"members": [
+				"pina_amm_program",
+				"pina_amm_cpi",
+				"pina_amm_client",
+				"pina_amm_cli",
+				"pina_amm_client_typescript",
+				"pina_amm_client_dart"
+			]
+		}
+	],
+	"released_packages": [
+		"@pina-rs/amm",
+		"pina_amm",
+		"pina_amm_cli",
+		"pina_amm_client",
+		"pina_amm_cpi"
+	],
+	"changed_files": [
+		"Cargo.lock",
+		"Cargo.toml",
+		"changelog.md",
+		"clients/cpi/pina_amm/Cargo.toml",
+		"clients/dart/pubspec.yaml",
+		"clients/rust/pina_amm/Cargo.toml",
+		"clients/typescript/pina_amm/package.json",
+		"crates/pina_amm_cli/Cargo.toml",
+		"programs/pina_amm/Cargo.toml",
+		"release-notes/v0.4.0.md"
+	],
+	"package_publications": [
+		{
+			"package": "pina_amm_cli",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_dart",
+			"ecosystem": "dart",
+			"registry": "pub_dev",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_client_typescript",
+			"ecosystem": "npm",
+			"registry": "npm",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		},
+		{
+			"package": "pina_amm_cpi",
+			"ecosystem": "cargo",
+			"registry": "crates_io",
+			"version": "0.4.0",
+			"mode": "builtin",
+			"trusted_publishing": {
+				"enabled": true,
+				"mode": "required",
+				"repository": "pina-rs/amm",
+				"workflow": "publish.yml",
+				"environment": "publisher"
+			}
+		}
+	],
+	"updated_changelogs": [
+		"changelog.md",
+		"release-notes/v0.4.0.md"
+	],
+	"deleted_changesets": [
+		".changeset/pina-0.26.1-user.md",
+		".changeset/pina-0.26.1.md",
+		".changeset/pina-0.27.0-user.md",
+		".changeset/pina-0.27.0.md"
+	],
+	"changesets": [
+		{
+			"path": ".changeset/pina-0.26.1-user.md",
+			"summary": "Update Rust pins and TypeScript imports",
+			"details": "##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.26.1.md",
+			"summary": "Update Pina to 0.26.1 and remove unused TypeScript codecs",
+			"details": "Pin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "major",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "breaking"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"short_sha": "142e8d0",
+						"url": "https://github.com/pina-rs/amm/commit/142e8d0ad72b650fed1820862d9bfe5fba1d71cd",
+						"authored_at": "2026-12-18T06:06:34Z",
+						"committed_at": "2026-12-18T06:06:34Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#49",
+						"title": "chore(deps): update Pina to 0.26.1",
+						"url": "https://github.com/pina-rs/amm/pull/49",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.27.0-user.md",
+			"summary": "Create new pools with a smaller AMM build",
+			"details": "##### User impact\n\nPools and clients from earlier releases do not work with this one. The saved data format starts over, so this version cannot read or move a pool made by an earlier one. Use a client from this release and create new pools. The program file is also smaller: 67,224 bytes, down from 74,544, so hosting it needs less rent.\n\nIf you call the AMM from your own Rust program, pin `pina` to `=0.27.0`. This replaces the earlier advice to pin `=0.26.1`.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "none",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "user"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"short_sha": "80fa61f",
+						"url": "https://github.com/pina-rs/amm/commit/80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"authored_at": "2026-12-22T14:53:57Z",
+						"committed_at": "2026-12-22T14:53:57Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#51",
+						"title": "feat(amm)!: adopt Pina 0.27 and start a fresh ABI 0.22 baseline",
+						"url": "https://github.com/pina-rs/amm/pull/51",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"short_sha": "80fa61f",
+						"url": "https://github.com/pina-rs/amm/commit/80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"authored_at": "2026-12-22T14:53:57Z",
+						"committed_at": "2026-12-22T14:53:57Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#51",
+						"title": "feat(amm)!: adopt Pina 0.27 and start a fresh ABI 0.22 baseline",
+						"url": "https://github.com/pina-rs/amm/pull/51",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		},
+		{
+			"path": ".changeset/pina-0.27.0.md",
+			"summary": "Update to Pina 0.27 and reset the schema history",
+			"details": "The program, Rust clients, Surfpool tests and development CLI now use Pina 0.27.0 and `pina_abi` 0.22.0. Programs that call `pina_amm_cpi` must pin `pina` to `=0.27.0`.\n\nPina 0.27 cannot read the ABI 0.21 history, so the AMM starts a new one. This is a reset, not a migration: a pool written by an earlier build cannot be read or migrated by this one. The old history is kept under `programs/pina_amm/migrations-archive/`.\n\n- `Pool` accounts and `PoolSynced` events carry schema version `0` instead of `1`. Their field layouts are unchanged.\n- The `PoolSyncedV0` event and its decoders are removed from the generated clients.\n- The generated `Migrate` builders take a list of accounts and an optional step limit, as Pina 0.27 defines the reserved instruction.\n\nThe program still builds for speed, with `opt-level = 3`. The `pina_amm.so` binary is 67,224 bytes, down from 74,544 bytes with Pina 0.26.1. The `compact` profile was measured and rejected because it raised the compute cost of a swap.",
+			"targets": [
+				{
+					"id": "amm",
+					"kind": "group",
+					"bump": "major",
+					"origin": "direct-change",
+					"evidence_refs": [],
+					"change_type": "breaking"
+				}
+			],
+			"context": {
+				"provider": "github",
+				"host": "github.com",
+				"capabilities": {
+					"commit_web_urls": true,
+					"actor_profiles": true,
+					"review_request_lookup": true,
+					"related_issues": true,
+					"issue_comments": true
+				},
+				"introduced": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"short_sha": "80fa61f",
+						"url": "https://github.com/pina-rs/amm/commit/80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"authored_at": "2026-12-22T14:53:57Z",
+						"committed_at": "2026-12-22T14:53:57Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#51",
+						"title": "feat(amm)!: adopt Pina 0.27 and start a fresh ABI 0.22 baseline",
+						"url": "https://github.com/pina-rs/amm/pull/51",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"last_updated": {
+					"actor": {
+						"provider": "github",
+						"host": "github.com",
+						"id": null,
+						"login": "ifiokjr",
+						"display_name": "ifiokjr",
+						"url": "https://github.com/ifiokjr",
+						"source": "review_request_author"
+					},
+					"commit": {
+						"provider": "github",
+						"host": "github.com",
+						"sha": "80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"short_sha": "80fa61f",
+						"url": "https://github.com/pina-rs/amm/commit/80fa61fd4cf81dadcea2f3eb11318c921fc1db1b",
+						"authored_at": "2026-12-22T14:53:57Z",
+						"committed_at": "2026-12-22T14:53:57Z",
+						"author_name": "Ifiok Jr.",
+						"author_email": "1160934+ifiokjr@users.noreply.github.com"
+					},
+					"review_request": {
+						"provider": "github",
+						"host": "github.com",
+						"kind": "pull_request",
+						"id": "#51",
+						"title": "feat(amm)!: adopt Pina 0.27 and start a fresh ABI 0.22 baseline",
+						"url": "https://github.com/pina-rs/amm/pull/51",
+						"author": {
+							"provider": "github",
+							"host": "github.com",
+							"id": null,
+							"login": "ifiokjr",
+							"display_name": "ifiokjr",
+							"url": "https://github.com/ifiokjr",
+							"source": "review_request_author"
+						}
+					}
+				},
+				"related_issues": []
+			}
+		}
+	],
+	"changelogs": [
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "default",
+			"stream": "default",
+			"path": "changelog.md",
+			"format": "keep_a_changelog",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "Breaking changes",
+						"collapsed": false,
+						"entries": [
+							"#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\nPin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.",
+							"#### Update to Pina 0.27 and reset the schema history\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #51](https://github.com/pina-rs/amm/pull/51)\n\nThe program, Rust clients, Surfpool tests and development CLI now use Pina 0.27.0 and `pina_abi` 0.22.0. Programs that call `pina_amm_cpi` must pin `pina` to `=0.27.0`.\n\nPina 0.27 cannot read the ABI 0.21 history, so the AMM starts a new one. This is a reset, not a migration: a pool written by an earlier build cannot be read or migrated by this one. The old history is kept under `programs/pina_amm/migrations-archive/`.\n\n- `Pool` accounts and `PoolSynced` events carry schema version `0` instead of `1`. Their field layouts are unchanged.\n- The `PoolSyncedV0` event and its decoders are removed from the generated clients.\n- The generated `Migrate` builders take a list of accounts and an optional step limit, as Pina 0.27 defines the reserved instruction.\n\nThe program still builds for speed, with `opt-level = 3`. The `pina_amm.so` binary is 67,224 bytes, down from 74,544 bytes with Pina 0.26.1. The `compact` profile was measured and rejected because it raised the compute cost of a swap."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)\n\nGrouped release for `amm`.\n\n### Breaking changes\n\n#### Update Pina to 0.26.1 and remove unused TypeScript codecs\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\nPin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.\n\nThe generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.\n\n#### Update to Pina 0.27 and reset the schema history\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #51](https://github.com/pina-rs/amm/pull/51)\n\nThe program, Rust clients, Surfpool tests and development CLI now use Pina 0.27.0 and `pina_abi` 0.22.0. Programs that call `pina_amm_cpi` must pin `pina` to `=0.27.0`.\n\nPina 0.27 cannot read the ABI 0.21 history, so the AMM starts a new one. This is a reset, not a migration: a pool written by an earlier build cannot be read or migrated by this one. The old history is kept under `programs/pina_amm/migrations-archive/`.\n\n- `Pool` accounts and `PoolSynced` events carry schema version `0` instead of `1`. Their field layouts are unchanged.\n- The `PoolSyncedV0` event and its decoders are removed from the generated clients.\n- The generated `Migrate` builders take a list of accounts and an optional step limit, as Pina 0.27 defines the reserved instruction.\n\nThe program still builds for speed, with `opt-level = 3`. The `pina_amm.so` binary is 67,224 bytes, down from 74,544 bytes with Pina 0.26.1. The `compact` profile was measured and rejected because it raised the compute cost of a swap."
+		},
+		{
+			"owner_id": "amm",
+			"owner_kind": "group",
+			"output": "user",
+			"stream": "user",
+			"path": "release-notes/v0.4.0.md",
+			"format": "monochange",
+			"notes": {
+				"title": "[0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)",
+				"summary": [
+					"Grouped release for `amm`."
+				],
+				"sections": [
+					{
+						"title": "What's new",
+						"collapsed": false,
+						"entries": [
+							"#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\n##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged.",
+							"#### Create new pools with a smaller AMM build\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #51](https://github.com/pina-rs/amm/pull/51)\n\n##### User impact\n\nPools and clients from earlier releases do not work with this one. The saved data format starts over, so this version cannot read or move a pool made by an earlier one. Use a client from this release and create new pools. The program file is also smaller: 67,224 bytes, down from 74,544, so hosting it needs less rent.\n\nIf you call the AMM from your own Rust program, pin `pina` to `=0.27.0`. This replaces the earlier advice to pin `=0.26.1`."
+						]
+					}
+				]
+			},
+			"rendered": "## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)\n\nGrouped release for `amm`.\n\n### What's new\n\n#### Update Rust pins and TypeScript imports\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)\n\n##### User impact\n\nIf your Rust project pins Pina to `=0.26.0`, update that pin to `=0.26.1` when upgrading the AMM crates. Projects that already use `0.26` can keep their existing version range.\n\nIf you imported helpers such as `getPinaPodBoundedStringDecoder` directly from `pinaPodCodecs.ts`, switch to `getPoolDecoder()` for pool accounts. The account bytes and instruction formats are unchanged.\n\n#### Create new pools with a smaller AMM build\n\n_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #51](https://github.com/pina-rs/amm/pull/51)\n\n##### User impact\n\nPools and clients from earlier releases do not work with this one. The saved data format starts over, so this version cannot read or move a pool made by an earlier one. Use a client from this release and create new pools. The program file is also smaller: 67,224 bytes, down from 74,544, so hosting it needs less rent.\n\nIf you call the AMM from your own Rust program, pin `pina` to `=0.27.0`. This replaces the earlier advice to pin `=0.26.1`."
+		}
+	],
+	"provider": {
+		"kind": "github",
+		"owner": "pina-rs",
+		"repo": "amm",
+		"host": null
+	}
+}

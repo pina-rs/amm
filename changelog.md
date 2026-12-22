@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0](https://github.com/pina-rs/amm/releases/tag/v0.4.0) (2026-12-22)
+
+Grouped release for `amm`.
+
+### Breaking changes
+
+#### Update Pina to 0.26.1 and remove unused TypeScript codecs
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #49](https://github.com/pina-rs/amm/pull/49)
+
+Pin the program, Rust clients, Surfpool tests and development CLI to Pina 0.26.1. The updated macros use `pina_abi` 0.21.2 without pulling the JSON schema generator into the program build.
+
+The generated TypeScript client no longer exports unused helpers such as `getPinaPodBoundedStringEncoder` and `getPinaPodBoundedStringDecoder` from `pinaPodCodecs.ts`. Use `getPoolDecoder()` to decode pool accounts. For standalone strings, use a codec that preserves the original UTF-8 byte limit and rejects strings that do not round-trip through UTF-8, including strings with lone surrogates. Account layouts and instruction formats are unchanged.
+
+#### Update to Pina 0.27 and reset the schema history
+
+_Owner:_ [@ifiokjr](https://github.com/ifiokjr) · _Review:_ [PR #51](https://github.com/pina-rs/amm/pull/51)
+
+The program, Rust clients, Surfpool tests and development CLI now use Pina 0.27.0 and `pina_abi` 0.22.0. Programs that call `pina_amm_cpi` must pin `pina` to `=0.27.0`.
+
+Pina 0.27 cannot read the ABI 0.21 history, so the AMM starts a new one. This is a reset, not a migration: a pool written by an earlier build cannot be read or migrated by this one. The old history is kept under `programs/pina_amm/migrations-archive/`.
+
+- `Pool` accounts and `PoolSynced` events carry schema version `0` instead of `1`. Their field layouts are unchanged.
+- The `PoolSyncedV0` event and its decoders are removed from the generated clients.
+- The generated `Migrate` builders take a list of accounts and an optional step limit, as Pina 0.27 defines the reserved instruction.
+
+The program still builds for speed, with `opt-level = 3`. The `pina_amm.so` binary is 67,224 bytes, down from 74,544 bytes with Pina 0.26.1. The `compact` profile was measured and rejected because it raised the compute cost of a swap.
+
 ## [0.3.1](https://github.com/pina-rs/amm/releases/tag/v0.3.1) (2026-12-11)
 
 Grouped release for `amm`.
