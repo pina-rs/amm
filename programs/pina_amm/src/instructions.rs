@@ -17,9 +17,9 @@ use crate::errors::AmmError;
 use crate::processors::*;
 use crate::state::*;
 
-/// Upper bound on the reserved `Migrate` instruction's rent top-up: roughly
-/// 6,960 lamports per byte. The full-width accumulator adds 16 bytes to a
-/// pool, requiring 111,360 lamports at the standard rent rate.
+/// Upper bound on the reserved `Migrate` instruction's rent top-up. Rent is
+/// roughly 6,960 lamports per byte, so this covers an account growing by 17
+/// bytes. Every account is at schema version 0, so no migration is pending.
 pub const MAX_MIGRATION_LAMPORTS: u64 = 120_000;
 
 /// Instruction discriminators. Values are part of the wire format.

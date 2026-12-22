@@ -34,7 +34,7 @@ pub struct PoolSynced {
 
 pub const POOL_SYNCED_DISCRIMINATOR: u8 = 5u8;
 
-pub const POOL_SYNCED_MIGRATION_VERSION: u8 = 1u8;
+pub const POOL_SYNCED_MIGRATION_VERSION: u8 = 0u8;
 
 impl PoolSynced {
 	/// Exact size of this event's representation.
@@ -75,11 +75,11 @@ impl core::fmt::Display for PoolSyncedVersionError {
 			Self::InvalidData => write!(f, "invalid PoolSynced event data"),
 			Self::Stale { stored } => write!(
 				f,
-				"event migration version mismatch: expected 1, received {stored} (an earlier version emitted it; decode it with the event generated for that version)"
+				"event migration version mismatch: expected 0, received {stored} (an earlier version emitted it; decode it with the event generated for that version)"
 			),
 			Self::Future { stored } => write!(
 				f,
-				"event migration version mismatch: expected 1, received {stored} (a later version emitted it; decode it with the event generated for that version, or regenerate this client)"
+				"event migration version mismatch: expected 0, received {stored} (a later version emitted it; decode it with the event generated for that version, or regenerate this client)"
 			),
 		}
 	}
@@ -96,9 +96,6 @@ impl PoolSynced {
 			.map_err(|_| PoolSyncedVersionError::InvalidData)?;
 		if event.discriminator != POOL_SYNCED_DISCRIMINATOR {
 			return Err(PoolSyncedVersionError::InvalidData);
-		}
-		if event.migration_version < POOL_SYNCED_MIGRATION_VERSION {
-			return Err(PoolSyncedVersionError::Stale { stored: event.migration_version });
 		}
 		if event.migration_version > POOL_SYNCED_MIGRATION_VERSION {
 			return Err(PoolSyncedVersionError::Future { stored: event.migration_version });

@@ -11,6 +11,7 @@ The on-chain Pina AMM program: a permissionless constant-product market maker wi
 | `src/events.rs`       | Events written to the transaction log                    |
 | `src/errors.rs`       | Error codes                                              |
 | `migrations/`         | Pina's schema history; never edit by hand                |
+| `migrations-archive/` | Retired schema histories, kept for reference only        |
 | `tests/surfpool/`     | End-to-end suite against the compiled program            |
 
 ```sh

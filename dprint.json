@@ -44,6 +44,7 @@
 		"**/.pina-generated.json",
 		"clients/dart/lib/pina_amm.dart",
 		"programs/*/migrations/**",
+		"programs/*/migrations-archive/**",
 		"release-notes/**",
 		"changelog.md"
 	],

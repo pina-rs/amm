@@ -16,7 +16,7 @@ Program ID  pAMMzVPRwtrxQs2CjLTUUpfCAp9XdvVmwwVhpAuCobi
 
 The Pina AMM keeps the shape of Raydium's CP-Swap and removes everything an integration does not need:
 
-- **Small and fast.** A swap costs about **4,700 compute units** including both token transfers, and the whole program is about **80 KB**. See [docs/performance.md](docs/performance.md).
+- **Small and fast.** A swap costs about **4,900 compute units** including both token transfers, and the whole program is about **67 KB**. See [docs/performance.md](docs/performance.md).
 - **Nothing to trust after creation.** A pool snapshots its tier's fee rates when it is created; a later tier update only affects new pools. There is no pause switch and no admin path to a pool's funds.
 - **Creator fees built in.** Each tier can charge an extra creator fee, paid to the pool's creator in the token of their choosing. A launchpad can route post-launch trading income to a token's creator without a separate program.
 - **Token-2022 ready.** SPL Token and Token-2022 mints are both supported, as long as their extensions cannot change how many tokens a transfer moves (metadata, groups, interest-bearing and scaled-UI-amount mints are fine; transfer fees and hooks are not).

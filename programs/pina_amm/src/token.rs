@@ -62,9 +62,14 @@ pub fn assert_supported_mint(mint: &AccountView, token_program: &AccountView) ->
 }
 
 /// Token balance of a vault owned by `token_program`.
+///
+/// Token-account extensions are not filtered here. The pool creates each vault
+/// at the base size and is its only owner, and the mint policy is checked when
+/// the pool is created, so only the balance is read.
 pub fn vault_amount(vault: &AccountView, token_program: &AccountView) -> Result<u64, ProgramError> {
 	Ok(vault
 		.as_token_account_for_program(token_program.address())?
+		.allow_any_extensions()
 		.amount())
 }
 

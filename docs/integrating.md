@@ -44,7 +44,7 @@ The AMM trades SPL tokens only. To trade SOL, use the wrapped SOL mint (`So11111
 
 | Instruction                    | Measured         | Suggested limit |
 | ------------------------------ | ---------------- | --------------- |
-| `SwapExactIn` / `SwapExactOut` | ~4,800 CU        | 10,000          |
+| `SwapExactIn` / `SwapExactOut` | ~5,000 CU        | 10,000          |
 | `Deposit` / `Withdraw`         | ~5,500 CU        | 10,000          |
 | `CreatePool`                   | 38,000–45,000 CU | 80,000          |
 

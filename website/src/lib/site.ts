@@ -9,7 +9,7 @@ export const site = {
 	tagline: "Constant-product market maker for Solana",
 	url: "https://amm.pina.rs",
 	description:
-		"A permissionless constant-product market maker for Solana, built with Pina. Fees lock when a pool is created, and a swap costs about 4,700 compute units.",
+		"A permissionless constant-product market maker for Solana, built with Pina. Fees lock when a pool is created, and a swap costs about 4,900 compute units.",
 	repository: "https://github.com/pina-rs/amm",
 	branch: "main",
 	programId: "pAMMzVPRwtrxQs2CjLTUUpfCAp9XdvVmwwVhpAuCobi",

@@ -8,10 +8,10 @@ Measured on the real SBF artifact by the end-to-end suite (`compute_units_stay_w
 
 | Instruction    | Compute units | CPIs                | CI ceiling |
 | -------------- | ------------- | ------------------- | ---------- |
-| `SwapExactIn`  | ~4,670        | 2 transfers         | 6,000      |
-| `SwapExactOut` | ~4,780        | 2 transfers         | 6,000      |
-| `Deposit`      | ~5,440        | 2 transfers, 1 mint | 6,500      |
-| `Withdraw`     | ~5,340        | 1 burn, 2 transfers | 6,500      |
+| `SwapExactIn`  | ~4,930        | 2 transfers         | 6,000      |
+| `SwapExactOut` | ~5,040        | 2 transfers         | 6,000      |
+| `Deposit`      | ~5,590        | 2 transfers, 1 mint | 6,500      |
+| `Withdraw`     | ~5,500        | 1 burn, 2 transfers | 6,500      |
 | `CreatePool`   | 38,000–45,000 | creates 5 accounts  | 60,000     |
 
 The suite fails if any instruction exceeds its ceiling, so a regression is caught in the pull request that introduces it. `CreatePool`'s cost varies because it searches for four canonical PDA bumps whose cost depends on the addresses.
@@ -45,17 +45,19 @@ The per-instruction ceilings in the table above stay in the end-to-end suite: th
 
 ## Program size
 
-About **80 KB** for the deployed `pina_amm.so`, built with fat LTO, one codegen unit, and `opt-level = 3`. Rent for the program-data account scales with this size.
+The deployed `pina_amm.so` is **67,224 bytes**, built with Pina 0.27.0, fat LTO, one codegen unit, and `opt-level = 3`. The last Pina 0.26.1 build was 74,544 bytes. Rent for the program-data account scales with this size.
 
-The size-optimised profiles were measured and rejected:
+The smaller profiles were measured and rejected. `SwapExactIn` below is the median from the all-instructions journey that the benchmark workflow runs.
 
-| Profile           | Size  | `SwapExactIn`    | Result                                        |
-| ----------------- | ----- | ---------------- | --------------------------------------------- |
-| `opt-level = 3`   | 80 KB | ~4,670 CU        | Used                                          |
-| `opt-level = "s"` | 86 KB | —                | Larger than the speed profile                 |
-| `opt-level = "z"` | 77 KB | ~6,000 CU (+27%) | Every swap pays for a 6% one-time rent saving |
+| Profile                             | Size         | `SwapExactIn`    | Result                                              |
+| ----------------------------------- | ------------ | ---------------- | --------------------------------------------------- |
+| `opt-level = 3`                     | 67,224 bytes | 4,929 CU         | Used                                                |
+| `opt-level = 3` + `outlined-spines` | 66,696 bytes | 4,959 CU         | `CreateConfig` costs 6% more for a 0.8% rent saving |
+| `opt-level = "s"`                   | 66,160 bytes | 5,034 CU (+2.1%) | Every swap pays for a 1.6% rent saving              |
+| `opt-level = 3` + `compact`         | 65,136 bytes | 5,056 CU (+2.6%) | Every swap pays for a 3.1% rent saving              |
+| `opt-level = "z"`                   | 57,408 bytes | 5,244 CU (+6.4%) | Every swap pays for a 15% rent saving               |
 
-A market maker is deployed once and called on every swap, so it uses the speed profile. `pina build` applies that profile itself; build with `pina build --no-size-profile` to try another.
+A market maker is deployed once and called on every swap, so it uses the speed profile. `pina build` applies that profile itself. Try another with `pina build --profile compact`, `pina build --outlined-spines`, or `pina build --no-size-profile` with your own profile settings.
 
 ## Where the savings come from
 

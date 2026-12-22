@@ -183,7 +183,7 @@ The value is token 1 per token 0; invert for the other direction. Notes:
 - **Donations count from the next observation onward.** Folding one in with `SyncPool` is legitimate and makes the stored price match the vault balances; it never changes what has already accrued.
 - A pool with an empty side records no price, and a `last_update` of zero only anchors the clock.
 - Use both limbs for stored samples, `PoolSynced` events, and counterfactual stale-sample extension. Using only the low limb can alias the delta to zero. The pool remains tradable at extreme ratios without saturating or discarding the elapsed integral.
-- Take both samples after upgrading to the full-width schema. Migration initializes the high limb to zero; it cannot recover cycles already lost by the old accumulator. Never combine an old-schema sample or event with a full-width sample.
+- Take both samples from the same deployment. Never combine a sample or event from a build before the full-width accumulator, or before the schema was reset to version 0, with a current one.
 
 [security.md](security.md#time-weighted-price) describes what the average does and does not resist.
 

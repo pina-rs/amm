@@ -44,7 +44,7 @@ const poolSyncedEventDiscriminator = 5;
 const List<int> _poolSyncedEventDiscriminatorBytes = [5];
 
 /// The migration version this event decodes.
-const poolSyncedEventMigrationVersion = 1;
+const poolSyncedEventMigrationVersion = 0;
 
 /// Exact current byte length of a `PoolSynced` record, envelope included.
 const poolSyncedEventSize = 90;
@@ -66,11 +66,11 @@ PoolSyncedEvent decodePoolSyncedEvent(Uint8List data) {
   }
   final (v1, c1) = getU8Decoder().read(data, cursor);
   cursor = c1;
-  if (v1 != 1) {
+  if (v1 != 0) {
     throw RangeError(
-      v1 < 1
-          ? 'event migration version mismatch: expected 1, received $v1 (decode it with the event for that version)'
-          : 'event migration version mismatch: expected 1, received $v1 (the log was written by a newer program; upgrade this client)',
+      v1 < 0
+          ? 'event migration version mismatch: expected 0, received $v1 (decode it with the event for that version)'
+          : 'event migration version mismatch: expected 0, received $v1 (the log was written by a newer program; upgrade this client)',
     );
   }
   final (v2, c2) = getAddressDecoder().read(data, cursor);
