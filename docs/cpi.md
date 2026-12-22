@@ -4,9 +4,12 @@
 
 ```toml
 [dependencies]
-pina = { version = "0.27", default-features = false, features = ["derive"] }
-pina_amm_cpi = "0.3"
+pina = { version = "=0.27.0", default-features = false, features = ["derive"] }
+# A local checkout of pina-rs/amm; adjust the path to where you cloned it.
+pina_amm_cpi = { path = "../amm/clients/cpi/pina_amm" }
 ```
+
+This version of the CPI crate needs `pina` `=0.27.0`. It is planned for release as `pina_amm_cpi` 0.4.0, which is not published yet, so depend on a local checkout for now. Do not substitute 0.3.1 from crates.io: it requires `pina` `=0.26.0`. Once 0.4.0 is published, replace the path dependency with `pina_amm_cpi = "0.4.0"`.
 
 The crate itself needs no `pina` features. The examples below sign with seeds from a `#[pda]` type, which needs `derive`.
 

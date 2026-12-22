@@ -54,6 +54,8 @@ Add the cost of anything else in the transaction, such as associated-token-accou
 
 Every state change emits an event: `PoolCreated`, `Swapped`, `LiquidityChanged`, and `FeesCollected`. Pass the **complete, ordered** log messages of a transaction to `parsePinaAmmEventsFromLogs`. It follows the runtime's invoke frames and only returns records the AMM itself wrote, so a program that calls the AMM, or that the AMM calls, cannot forge an AMM event. The per-event `parse*FromLog` helpers skip that attribution and are only safe for bytes you already know came from the AMM.
 
+**Match the client to the program build that wrote the transaction.** The new ABI baseline is not log-compatible with release 0.3.1 and earlier, even though the program address is the same. If you replay an old transaction that contains both `PoolSynced` and a swap through a new TypeScript or Dart client, `parsePinaAmmEventsFromLogs` throws on the old `PoolSynced` record and the whole transaction parse fails: you do not get the `Swapped` event either. Use the 0.3.1 client for that history. Do not use it on new-baseline logs, where it can reject or silently misread `PoolSynced`.
+
 ## Errors
 
 Program errors arrive as `Custom(code)`. Every client exports the codes and messages; the table is in [instructions.md](instructions.md#errors). The most common in practice:

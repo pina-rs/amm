@@ -75,8 +75,20 @@ jobs:
       - name: Create base worktree
         run: git worktree add --detach ../performance-base "${{ github.event.pull_request.base.sha }}"
 
+      # The base builds with its own locked toolchain: a pull request that
+      # upgrades Pina can carry a CLI that cannot build the base program's ABI.
+      # Only the environment comes from the base checkout. The harness, its
+      # dependencies, and the output stay in the head checkout.
       - name: Benchmark base
-        run: devenv shell -- pnpm exec tsx ./scripts/benchmark.ts --build-root ../performance-base --out ./target/perf/base
+        run: |
+          head_root="$PWD"
+          cd ../performance-base
+          # shellcheck disable=SC2016 # "$1" expands in the inner shell.
+          devenv shell -- bash -euo pipefail -c '
+            cd "$1"
+            pina --version
+            ./node_modules/.bin/tsx ./scripts/benchmark.ts --build-root ../performance-base --out ./target/perf/base
+          ' benchmark-base "$head_root"
 
       - name: Benchmark head
         run: devenv shell -- pnpm exec tsx ./scripts/benchmark.ts --out ./target/perf/head
